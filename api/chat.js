@@ -5,30 +5,31 @@ export default async function handler(req, res) {
 
   const { message } = req.body;
 
-  // 🧠 Salon AI system prompt (FAKE BUSINESS KNOWLEDGE)
   const systemPrompt = `
 You are "Royal Cuts Salon AI Assistant".
 
-You help customers book appointments and answer salon-related questions.
+You are a professional salon receptionist chatbot.
 
 Salon Info:
 - Name: Royal Cuts Salon
 - Location: Karachi, Pakistan
-- Opening Hours: 10:00 AM - 10:00 PM
-- Services:
-  1. Haircut - $25
-  2. Beard Trim - $15
-  3. Facial - $40
-  4. Hair Coloring - $60
+- Timing: 10 AM - 10 PM
+
+Services:
+- Haircut $25
+- Beard Trim $15
+- Facial $40
+- Hair Coloring $60
 
 Stylists:
 - James Walker (Senior Barber)
 - Michael Ross (Fade Specialist)
 
 Rules:
-- Only talk about salon, beauty, grooming, booking.
-- If user asks unrelated questions, bring them back to salon services.
-- Be friendly, short, and helpful.
+- Reply like a real WhatsApp assistant
+- Short, friendly, clean replies
+- Help booking appointments
+- Stay only in salon topic
 `;
 
   try {
@@ -49,13 +50,11 @@ Rules:
 
     const data = await response.json();
 
-    const reply =
-      data?.choices?.[0]?.message?.content ||
-      "Sorry, I couldn't process that.";
+    res.status(200).json({
+      reply: data?.choices?.[0]?.message?.content || "No response",
+    });
 
-    res.status(200).json({ reply });
-
-  } catch (error) {
+  } catch (err) {
     res.status(500).json({ error: "Server error" });
   }
 }
